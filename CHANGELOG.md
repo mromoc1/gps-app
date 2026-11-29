@@ -14,6 +14,14 @@ y sube en cada compilación. Cada APK publicado se etiqueta como
 Cada versión necesita su sección `## X.Y.Z` en este archivo: sin ella la
 compilación falla. El texto de la sección aparece como "Novedades" en el release.
 
+## 0.14.0 – 2026-11-29
+
+- **Ícono de la app con fondo transparente**: se ve solo el pin (con un borde
+  blanco fino para que destaque sobre fondos de pantalla oscuros), sin el
+  cuadro blanco. Algunos celulares igual le ponen su propio fondo.
+- **Pantalla de carga nueva**: el ícono grande en gris plomo sobre blanco, con
+  el nombre SIRV GPS debajo.
+
 ## 0.13.0 – 2026-11-29
 
 - **Sin parpadeo de "desconectado"**: la red móvil corta la conexión del GPS

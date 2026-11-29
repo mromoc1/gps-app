@@ -120,14 +120,47 @@ class _StartScreenState extends State<StartScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: _error == null
-          ? const Center(child: BrandLogo(size: 88))
+          ? const _LoadingView()
           : CenteredMessage(
               icon: Icons.wifi_off,
               text: _error!,
               actionLabel: 'Reintentar',
               onAction: _start,
             ),
+    );
+  }
+}
+
+/// Pantalla de carga: el ícono de SIRV GPS grande, en gris plomo, sobre
+/// blanco. Imagen en assets/carga.png (hecha desde assets/fuente/icono_pin_auto.svg).
+class _LoadingView extends StatelessWidget {
+  const _LoadingView();
+
+  @override
+  Widget build(BuildContext context) {
+    final w = MediaQuery.sizeOf(context).width;
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Image.asset(
+            'assets/carga.png',
+            width: (w * 0.55).clamp(160.0, 320.0),
+            filterQuality: FilterQuality.medium,
+          ),
+          const SizedBox(height: 28),
+          Text(
+            kAppName,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: const Color(0xFF8A9099),
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.2,
+                ),
+          ),
+        ],
+      ),
     );
   }
 }
