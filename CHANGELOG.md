@@ -14,6 +14,14 @@ y sube en cada compilación. Cada APK publicado se etiqueta como
 Cada versión necesita su sección `## X.Y.Z` en este archivo: sin ella la
 compilación falla. El texto de la sección aparece como "Novedades" en el release.
 
+## 0.12.2 – 2026-11-29
+
+- **Corrección del aviso de señal**: la medición pedía la respuesta
+  comprimida y el servidor comprimía también la respuesta vacía; la app no la
+  podía leer y la contaba como sin respuesta, así que mostraba "Señal débil" o
+  "Sin conexión" aunque hubiera buena señal. Ahora pide la respuesta sin
+  comprimir.
+
 ## 0.12.1 – 2026-11-29
 
 - **Menús en azul más oscuro** (#1E3A8A): barra superior, barra inferior y
