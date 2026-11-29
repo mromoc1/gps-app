@@ -207,6 +207,15 @@ class _HistoryScreenState extends State<HistoryScreen> {
             error: _error,
             title: _selected == null ? null : 'Viaje ${_selected! + 1}',
           ),
+          // Aviso discreto: hubo registros pero el auto no hizo viajes.
+          if (!_loading && _error == null && _trips.isEmpty && _points.isNotEmpty)
+            const Padding(
+              padding: EdgeInsets.fromLTRB(14, 0, 14, 14),
+              child: _EmptyNote(
+                icon: Icons.local_parking_outlined,
+                text: 'Sin viajes este día: el vehículo estuvo detenido.',
+              ),
+            ),
           if (!_loading && _error == null && _trips.isNotEmpty)
             _TripList(
               trips: _trips,
@@ -243,8 +252,10 @@ class _Summary extends StatelessWidget {
     } else if (loading) {
       child = const Text('Cargando recorrido…', textAlign: TextAlign.center);
     } else if (points.isEmpty) {
-      child = const Text('Sin recorrido registrado este día.',
-          textAlign: TextAlign.center);
+      child = const _EmptyNote(
+        icon: Icons.event_busy_outlined,
+        text: 'No hay registros del vehículo este día.',
+      );
     } else {
       final maxSpeed =
           points.map((p) => p.speedKmh).reduce((a, b) => a > b ? a : b);
@@ -288,6 +299,30 @@ class _Summary extends StatelessWidget {
                 child,
               ],
             ),
+    );
+  }
+}
+
+/// Mensaje discreto (gris, con ícono) para cuando no hay datos que mostrar.
+class _EmptyNote extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  const _EmptyNote({required this.icon, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    final color = t.colorScheme.onSurfaceVariant;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(icon, size: 18, color: color),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(text,
+              style: t.textTheme.bodyMedium?.copyWith(color: color)),
+        ),
+      ],
     );
   }
 }
