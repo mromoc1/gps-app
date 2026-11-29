@@ -374,9 +374,11 @@ class _MapMenu extends StatelessWidget {
           alignment: Alignment.bottomRight,
           child: !open
               ? const SizedBox(width: 0, height: 0)
-              : Column(
+              // Todas las opciones del mismo ancho (justificadas).
+              : IntrinsicWidth(
+                  child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     for (final a in actions)
                       Padding(
@@ -391,7 +393,7 @@ class _MapMenu extends StatelessWidget {
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                               child: Row(
-                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(a.label,
                                       style: t.textTheme.labelLarge?.copyWith(
@@ -405,6 +407,7 @@ class _MapMenu extends StatelessWidget {
                         ),
                       ),
                   ],
+                ),
                 ),
         ),
         Material(
