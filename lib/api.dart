@@ -535,8 +535,11 @@ class TraccarApi extends ChangeNotifier {
     final sw = Stopwatch()..start();
     int? ms;
     try {
+      // Sin compresión: el servidor (Caddy) comprime también la respuesta
+      // vacía de un HEAD y Dart no puede descomprimirla, lo que daba
+      // "Sin conexión" o "Señal débil" aunque hubiera buena señal.
       final r = await _http
-          .head(_uri('/api/server'))
+          .head(_uri('/api/server'), headers: const {'Accept-Encoding': 'identity'})
           .timeout(const Duration(seconds: 6));
       ms = r.statusCode < 500 ? sw.elapsedMilliseconds : null;
     } catch (_) {
