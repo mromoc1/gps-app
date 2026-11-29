@@ -1,5 +1,5 @@
 name: gps_app
-description: SIRV GPS - prototipo de app para clientes (conectada a Traccar).
+description: RUMBO GPS - prototipo de app para clientes (conectada a Traccar).
 publish_to: 'none'
 version: 0.14.0+1
 

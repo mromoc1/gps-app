@@ -133,7 +133,7 @@ class _StartScreenState extends State<StartScreen> {
   }
 }
 
-/// Pantalla de carga: el ícono de SIRV GPS grande, en gris plomo, sobre
+/// Pantalla de carga: el ícono de RUMBO GPS grande, en gris plomo, sobre
 /// blanco. Imagen en assets/carga.png (hecha desde assets/fuente/icono_pin_auto.svg).
 class _LoadingView extends StatelessWidget {
   const _LoadingView();
@@ -145,10 +145,13 @@ class _LoadingView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(
-            'assets/carga.png',
-            width: (w * 0.55).clamp(160.0, 320.0),
-            filterQuality: FilterQuality.medium,
+          Opacity(
+            opacity: 0.55,
+            child: Image.asset(
+              'assets/carga.png',
+              width: (w * 0.75).clamp(220.0, 420.0),
+              filterQuality: FilterQuality.medium,
+            ),
           ),
           const SizedBox(height: 28),
           Text(

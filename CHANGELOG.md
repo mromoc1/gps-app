@@ -19,8 +19,12 @@ compilación falla. El texto de la sección aparece como "Novedades" en el relea
 - **Ícono de la app con fondo transparente**: se ve solo el pin (con un borde
   blanco fino para que destaque sobre fondos de pantalla oscuros), sin el
   cuadro blanco. Algunos celulares igual le ponen su propio fondo.
-- **Pantalla de carga nueva**: el ícono grande en gris plomo sobre blanco, con
-  el nombre SIRV GPS debajo.
+- **Pantalla de carga nueva**: el ícono grande (75 % del ancho) en gris plomo
+  semitransparente sobre blanco, con el nombre debajo.
+- **Nuevo nombre: RUMBO GPS** (antes SIRV GPS): bajo el ícono, inicio de
+  sesión, Perfil, mensaje de soporte, pantalla de carga y releases. El
+  paquete (`cl.gpsapp.gps_app`) no cambia: se actualiza encima sin
+  desinstalar.
 
 ## 0.13.0 – 2026-11-29
 

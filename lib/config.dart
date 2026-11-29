@@ -1,7 +1,7 @@
 /// Configuración general de la app.
 library;
 
-const String kAppName = 'SIRV GPS';
+const String kAppName = 'RUMBO GPS';
 
 /// Versión de la app. En GitHub Actions se inyectan con --dart-define:
 /// APP_VERSION sale de pubspec.yaml y APP_BUILD es el número de compilación.
