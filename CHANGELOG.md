@@ -14,6 +14,13 @@ y sube en cada compilación. Cada APK publicado se etiqueta como
 Cada versión necesita su sección `## X.Y.Z` en este archivo: sin ella la
 compilación falla. El texto de la sección aparece como "Novedades" en el release.
 
+## 0.12.1 – 2026-11-29
+
+- **Menús en azul más oscuro** (#1E3A8A): barra superior, barra inferior y
+  botón desplegable.
+- **Botón desplegable justificado**: Ver todos, Zonas y Soporte tienen el mismo
+  ancho, con el texto a la izquierda y el ícono a la derecha.
+
 ## 0.12.0 – 2026-11-29
 
 - **Ícono nuevo**: pin de ubicación (azul oscuro y celeste) con un auto y

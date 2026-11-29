@@ -13,7 +13,7 @@ const Color kBrandSky = Color(0xFF38BDF8);
 
 /// Azul más oscuro de los menús: barras superior e inferior y botón
 /// desplegable del mapa.
-const Color kMenuBlue = Color(0xFF1E40AF);
+const Color kMenuBlue = Color(0xFF1E3A8A);
 
 /// Aviso de señal del celular sobre el azul de los menús.
 const Color kSignalWeak = Color(0xFFFBBF24); // ámbar: señal débil
