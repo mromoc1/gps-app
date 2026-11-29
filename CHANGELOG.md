@@ -14,6 +14,15 @@ y sube en cada compilación. Cada APK publicado se etiqueta como
 Cada versión necesita su sección `## X.Y.Z` en este archivo: sin ella la
 compilación falla. El texto de la sección aparece como "Novedades" en el release.
 
+## 0.13.0 – 2026-11-29
+
+- **Sin parpadeo de "desconectado"**: la red móvil corta la conexión del GPS
+  entre 15 y 25 veces al día y el equipo vuelve solo en 3 a 5 minutos. Ahora
+  el vehículo se sigue mostrando "En línea" hasta 15 minutos después de su
+  último dato, y en Eventos y Alertas se ocultan los pares "Equipo
+  desconectado" / "Equipo en línea" de esos cortes cortos. Si el equipo pasa
+  más de 15 minutos sin volver, se muestra como antes.
+
 ## 0.12.3 – 2026-11-29
 
 - **Historial sin viajes**: mensaje discreto en el panel ("Sin viajes este

@@ -105,11 +105,11 @@ class DeviceCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Row(
                       children: [
-                        StatusDot(status: device.status),
+                        StatusDot(status: device.displayStatus),
                         const SizedBox(width: 6),
                         Flexible(
                           child: Text(
-                            '${statusLabel(device.status)} · ${timeAgo(device.lastUpdate)}',
+                            '${statusLabel(device.displayStatus)} · ${timeAgo(device.lastUpdate)}',
                             style: t.textTheme.bodySmall,
                             overflow: TextOverflow.ellipsis,
                           ),

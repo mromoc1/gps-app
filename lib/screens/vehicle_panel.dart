@@ -355,6 +355,8 @@ class _VehiclePanelState extends State<VehiclePanel> {
   }
 
   Widget _buildEvents() {
+    // Sin los cortes cortos de conexión (desconectado y de vuelta en minutos).
+    final events = withoutShortDisconnects(_events);
     if (_eventsLoading && _events.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -366,7 +368,7 @@ class _VehiclePanelState extends State<VehiclePanel> {
         onAction: _loadEvents,
       );
     }
-    if (_events.isEmpty) {
+    if (events.isEmpty) {
       return const CenteredMessage(
         icon: Icons.notifications_none,
         text: 'Sin eventos en los últimos $_eventDays días.',
@@ -376,10 +378,10 @@ class _VehiclePanelState extends State<VehiclePanel> {
       onRefresh: _loadEvents,
       child: ListView.separated(
         padding: EdgeInsets.zero,
-        itemCount: _events.length,
+        itemCount: events.length,
         separatorBuilder: (_, __) => const Divider(height: 1, indent: 72),
         itemBuilder: (_, i) {
-          final e = _events[i];
+          final e = events[i];
           final c = eventColor(e.type);
           return ListTile(
             dense: true,
@@ -460,12 +462,12 @@ class _StatusHeader extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: statusColor(device.status).withValues(alpha: 0.12),
+            color: statusColor(device.displayStatus).withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Text(statusLabel(device.status),
+          child: Text(statusLabel(device.displayStatus),
               style: TextStyle(
-                  color: statusColor(device.status),
+                  color: statusColor(device.displayStatus),
                   fontWeight: FontWeight.w600)),
         ),
         const SizedBox(width: 10),

@@ -79,6 +79,8 @@ class _AlertsSheetState extends State<AlertsSheet> {
 
   @override
   Widget build(BuildContext context) {
+    // Sin los cortes cortos de conexión (desconectado y de vuelta en minutos).
+    final events = withoutShortDisconnects(_events);
     final header = SheetHeader(
       title: 'Alertas',
       subtitle: 'Últimos $_days días',
@@ -108,7 +110,7 @@ class _AlertsSheetState extends State<AlertsSheet> {
           onAction: _load,
         ),
       ];
-    } else if (_events.isEmpty) {
+    } else if (events.isEmpty) {
       items = const [
         CenteredMessage(
           icon: Icons.notifications_none,
@@ -117,9 +119,9 @@ class _AlertsSheetState extends State<AlertsSheet> {
       ];
     } else {
       items = [
-        for (var i = 0; i < _events.length; i++) ...[
+        for (var i = 0; i < events.length; i++) ...[
           if (i > 0) const Divider(height: 1),
-          _tile(_events[i]),
+          _tile(events[i]),
         ],
       ];
     }
