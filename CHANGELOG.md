@@ -14,6 +14,15 @@ y sube en cada compilación. Cada APK publicado se etiqueta como
 Cada versión necesita su sección `## X.Y.Z` en este archivo: sin ella la
 compilación falla. El texto de la sección aparece como "Novedades" en el release.
 
+## 0.12.3 – 2026-11-29
+
+- **Historial sin viajes**: mensaje discreto en el panel ("Sin viajes este
+  día: el vehículo estuvo detenido." o "No hay registros del vehículo este
+  día.").
+- **Mapa menos pegado**: si todos los puntos están en el mismo lugar (auto
+  detenido), el mapa se centra con un acercamiento normal en vez del máximo.
+  Aplica al historial y a los demás mapas que centran varios puntos.
+
 ## 0.12.2 – 2026-11-29
 
 - **Corrección del aviso de señal**: la medición pedía la respuesta

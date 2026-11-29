@@ -22,16 +22,34 @@ LatLngBounds boundsOf(List<LatLng> pts) {
   );
 }
 
-/// Centra el mapa para que se vean todos los puntos.
+/// Tamaño aproximado (en metros) del área que cubren los puntos: el lado
+/// más largo del rectángulo que los contiene.
+double spanMeters(LatLngBounds b) {
+  final midLat = (b.northeast.latitude + b.southwest.latitude) / 2;
+  final dLat = (b.northeast.latitude - b.southwest.latitude) * 111320;
+  final dLng = (b.northeast.longitude - b.southwest.longitude) *
+      111320 *
+      math.cos(midLat * math.pi / 180);
+  return math.max(dLat.abs(), dLng.abs());
+}
+
+/// Centra el mapa para que se vean todos los puntos. Si están todos en el
+/// mismo lugar (auto detenido), usa [singleZoom] en vez de acercarse al
+/// máximo.
 Future<void> fitPoints(GoogleMapController c, List<LatLng> pts,
     {double padding = 60, double singleZoom = 15}) async {
   if (pts.isEmpty) return;
-  if (pts.length == 1) {
-    await c.animateCamera(CameraUpdate.newLatLngZoom(pts.first, singleZoom));
+  final b = boundsOf(pts);
+  if (pts.length == 1 || spanMeters(b) < 150) {
+    final center = LatLng(
+      (b.northeast.latitude + b.southwest.latitude) / 2,
+      (b.northeast.longitude + b.southwest.longitude) / 2,
+    );
+    await c.animateCamera(CameraUpdate.newLatLngZoom(center, singleZoom));
     return;
   }
   try {
-    await c.animateCamera(CameraUpdate.newLatLngBounds(boundsOf(pts), padding));
+    await c.animateCamera(CameraUpdate.newLatLngBounds(b, padding));
   } catch (_) {
     // El mapa aún no tiene tamaño; se intenta centrar en el primer punto.
     await c.moveCamera(CameraUpdate.newLatLngZoom(pts.first, singleZoom));
