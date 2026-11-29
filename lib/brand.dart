@@ -40,8 +40,8 @@ const double kRadiusSheet = 16;
 RoundedRectangleBorder roundedShape(double r) =>
     RoundedRectangleBorder(borderRadius: BorderRadius.circular(r));
 
-/// Logo de SIRV GPS (el mismo dibujo del ícono de la app: la S como camino
-/// con un escudo). Fuente en assets/fuente/icono.svg.
+/// Logo de SIRV GPS (el mismo dibujo del ícono de la app: pin con un auto y
+/// ondas de señal). Fuente en assets/fuente/icono_pin_auto.svg.
 class BrandLogo extends StatelessWidget {
   final double size;
   const BrandLogo({super.key, this.size = 72});

@@ -16,6 +16,10 @@ compilación falla. El texto de la sección aparece como "Novedades" en el relea
 
 ## 0.12.0 – 2026-11-29
 
+- **Ícono nuevo**: pin de ubicación (azul oscuro y celeste) con un auto y
+  ondas de señal, sobre fondo blanco. Es una réplica en vector del diseño que
+  entregó Marcelo, para que se vea nítido en cualquier tamaño. También se usa
+  como logo dentro de la app. Fuente en `assets/fuente/icono_pin_auto.svg`.
 - **Aviso de mala señal del celular** en el panel superior izquierdo (bajo el
   nombre). Cada 20 segundos la app mide cuánto tarda el servidor en responder
   una consulta sin contenido (casi no gasta datos):
