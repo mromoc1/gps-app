@@ -15,6 +15,13 @@ final TraccarApi api = TraccarApi();
 
 const String _kTokenKey = 'traccar_token';
 
+/// Calidad de la conexión del celular: buena, débil (lenta o con cortes) o
+/// sin conexión.
+enum NetQuality { good, weak, offline }
+
+/// Sobre este tiempo de respuesta típico (mediana) se avisa "Señal débil".
+const int kWeakSignalMs = 1500;
+
 class ApiException implements Exception {
   final String message;
   ApiException(this.message);
@@ -55,6 +62,12 @@ class TraccarApi extends ChangeNotifier {
   StreamSubscription<dynamic>? _socketSub;
   Timer? _reconnectTimer;
   Timer? _devicesTimer;
+  Timer? _probeTimer;
+
+  /// Calidad de la conexión a internet de este celular, medida por lo que
+  /// tarda el servidor en responder (ver [_probe]).
+  NetQuality netQuality = NetQuality.good;
+  final List<int?> _probeMs = []; // milisegundos; null = no respondió
   bool _live = false;
   bool socketConnected = false;
 
@@ -507,12 +520,60 @@ class TraccarApi extends ChangeNotifier {
         await _refreshDevices();
       } catch (_) {}
     });
+    _probeMs.clear();
+    _probeTimer?.cancel();
+    _probe();
+    _probeTimer = Timer.periodic(const Duration(seconds: 20), (_) => _probe());
+  }
+
+  // ------------------------------------------- señal del celular
+
+  /// Mide cuánto tarda el servidor en responder una consulta sin contenido
+  /// (HEAD, casi no gasta datos). Sirve para avisar de mala señal del celular.
+  Future<void> _probe() async {
+    if (!_live) return;
+    final sw = Stopwatch()..start();
+    int? ms;
+    try {
+      final r = await _http
+          .head(_uri('/api/server'))
+          .timeout(const Duration(seconds: 6));
+      ms = r.statusCode < 500 ? sw.elapsedMilliseconds : null;
+    } catch (_) {
+      ms = null;
+    }
+    if (!_live) return;
+    _probeMs.add(ms);
+    if (_probeMs.length > 3) _probeMs.removeAt(0);
+    _updateNetQuality();
+  }
+
+  void _updateNetQuality() {
+    final last2 = _probeMs.length <= 2 ? _probeMs : _probeMs.sublist(_probeMs.length - 2);
+    final ok = _probeMs.whereType<int>().toList()..sort();
+    final NetQuality q;
+    if (last2.isNotEmpty && last2.every((m) => m == null) && !socketConnected) {
+      q = NetQuality.offline;
+    } else if (last2.any((m) => m == null) ||
+        (ok.isNotEmpty && ok[ok.length ~/ 2] > kWeakSignalMs)) {
+      q = NetQuality.weak;
+    } else {
+      q = NetQuality.good;
+    }
+    if (q != netQuality) {
+      netQuality = q;
+      notifyListeners();
+    }
   }
 
   void stopLive() {
     _live = false;
     _devicesTimer?.cancel();
     _devicesTimer = null;
+    _probeTimer?.cancel();
+    _probeTimer = null;
+    _probeMs.clear();
+    netQuality = NetQuality.good;
     _reconnectTimer?.cancel();
     _socketSub?.cancel();
     _socketSub = null;
@@ -540,6 +601,7 @@ class TraccarApi extends ChangeNotifier {
         return;
       }
       socketConnected = true;
+      _updateNetQuality();
       notifyListeners();
       _socketSub = ch.stream.listen(
         _onSocketData,
@@ -555,6 +617,7 @@ class TraccarApi extends ChangeNotifier {
 
   void _onSocketClosed() {
     socketConnected = false;
+    _updateNetQuality();
     _socketSub?.cancel();
     _socketSub = null;
     _socket = null;
