@@ -52,7 +52,24 @@ class Device {
         raw: j,
       );
 
-  bool get online => status == 'online';
+  /// Margen para los cortes cortos de conexión del GPS: la red móvil corta la
+  /// conexión entre 15 y 25 veces al día y el equipo vuelve solo en 3 a 5
+  /// minutos (máximo visto: 9,5). Durante este margen, contado desde el último
+  /// dato recibido, se sigue mostrando "En línea".
+  static const Duration reconnectGrace = Duration(minutes: 15);
+
+  /// Estado para mostrar: igual al de Traccar, salvo un "desconectado"
+  /// reciente (dentro de [reconnectGrace]), que se muestra como en línea.
+  String get displayStatus {
+    if (status == 'offline' &&
+        lastUpdate != null &&
+        DateTime.now().difference(lastUpdate!) < reconnectGrace) {
+      return 'online';
+    }
+    return status;
+  }
+
+  bool get online => displayStatus == 'online';
 
   // Vehículo comprometido (robado o en riesgo). Se guarda en los atributos
   // del dispositivo en Traccar para que se vea igual en todos los celulares.
@@ -142,6 +159,47 @@ class TEvent {
       );
 
   String? get alarm => attributes['alarm']?.toString();
+}
+
+/// Quita de una lista de eventos los cortes cortos de conexión: un
+/// "Equipo desconectado" seguido de "Equipo en línea" antes de
+/// [Device.reconnectGrace] (se ocultan los dos), y un "desconectado" reciente
+/// que todavía está dentro del margen. Mantiene el orden de la lista.
+List<TEvent> withoutShortDisconnects(List<TEvent> events, {DateTime? now}) {
+  final n = now ?? DateTime.now();
+  final byDevice = <int, List<TEvent>>{};
+  for (final e in events) {
+    if ((e.type == 'deviceOffline' || e.type == 'deviceOnline') && e.eventTime != null) {
+      byDevice.putIfAbsent(e.deviceId, () => []).add(e);
+    }
+  }
+  final hide = Set<TEvent>.identity();
+  for (final list in byDevice.values) {
+    list.sort((a, b) => a.eventTime!.compareTo(b.eventTime!));
+    for (var i = 0; i < list.length; i++) {
+      final off = list[i];
+      if (off.type != 'deviceOffline') continue;
+      TEvent? back;
+      for (var j = i + 1; j < list.length; j++) {
+        if (list[j].type == 'deviceOnline') {
+          back = list[j];
+          break;
+        }
+        if (list[j].type == 'deviceOffline') break;
+      }
+      if (back != null) {
+        if (back.eventTime!.difference(off.eventTime!) < Device.reconnectGrace) {
+          hide
+            ..add(off)
+            ..add(back);
+        }
+      } else if (n.difference(off.eventTime!) < Device.reconnectGrace) {
+        hide.add(off);
+      }
+    }
+  }
+  if (hide.isEmpty) return events;
+  return [for (final e in events) if (!hide.contains(e)) e];
 }
 
 class DeviceGroup {
