@@ -274,6 +274,14 @@ class _TopPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final live = api.socketConnected;
+    // Estado que se muestra bajo el nombre, de peor a mejor.
+    final (Color dot, IconData? icon, String text) = switch (api.netQuality) {
+      NetQuality.offline => (kSignalBad, Icons.signal_cellular_connected_no_internet_0_bar, 'Sin conexión'),
+      _ when !live => (Colors.orange.shade300, null, 'Reconectando…'),
+      NetQuality.weak => (kSignalWeak, Icons.signal_cellular_alt_1_bar, 'Señal débil'),
+      _ => (Colors.greenAccent.shade400, null,
+          'En vivo · $vehicles ${vehicles == 1 ? 'vehículo' : 'vehículos'}'),
+    };
     return Material(
       color: kMenuBlue,
       elevation: 3,
@@ -312,22 +320,21 @@ class _TopPill extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
-                      width: 7,
-                      height: 7,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: live
-                            ? Colors.greenAccent.shade400
-                            : Colors.orange.shade300,
+                    if (icon != null)
+                      Icon(icon, size: 14, color: dot)
+                    else
+                      Container(
+                        width: 7,
+                        height: 7,
+                        decoration: BoxDecoration(shape: BoxShape.circle, color: dot),
                       ),
-                    ),
                     const SizedBox(width: 5),
                     Text(
-                      live
-                          ? 'En vivo · $vehicles ${vehicles == 1 ? 'vehículo' : 'vehículos'}'
-                          : 'Reconectando…',
-                      style: t.textTheme.labelSmall?.copyWith(color: kOnBlueMuted),
+                      text,
+                      style: t.textTheme.labelSmall?.copyWith(
+                        color: icon != null ? dot : kOnBlueMuted,
+                        fontWeight: icon != null ? FontWeight.w700 : null,
+                      ),
                     ),
                   ],
                 ),

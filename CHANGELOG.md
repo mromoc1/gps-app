@@ -14,6 +14,21 @@ y sube en cada compilación. Cada APK publicado se etiqueta como
 Cada versión necesita su sección `## X.Y.Z` en este archivo: sin ella la
 compilación falla. El texto de la sección aparece como "Novedades" en el release.
 
+## 0.12.0 – 2026-11-29
+
+- **Ícono nuevo**: pin de ubicación (azul oscuro y celeste) con un auto y
+  ondas de señal, sobre fondo blanco. Es una réplica en vector del diseño que
+  entregó Marcelo, para que se vea nítido en cualquier tamaño. También se usa
+  como logo dentro de la app. Fuente en `assets/fuente/icono_pin_auto.svg`.
+- **Aviso de mala señal del celular** en el panel superior izquierdo (bajo el
+  nombre). Cada 20 segundos la app mide cuánto tarda el servidor en responder
+  una consulta sin contenido (casi no gasta datos):
+  - **Señal débil** (ámbar, ícono de una barra): respuesta típica de más de
+    1,5 s o alguna consulta reciente sin respuesta.
+  - **Sin conexión** (rojo claro): dos consultas seguidas sin respuesta y sin
+    conexión en vivo.
+  - Si no, se mantiene "En vivo" o "Reconectando…" como antes.
+
 ## 0.11.1 – 2026-11-27
 
 - **Menús en azul más oscuro** (#1E40AF): barra superior del mapa, barra de

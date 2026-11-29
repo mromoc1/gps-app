@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 1230">
+  <defs>
+    <path id="pin" d="M494 1229c-12 0-22-5-30-12C290 1070 2 790 2 492 2 220 222 0 494 0s492 220 492 492c0 298-288 578-462 725-8 7-18 12-30 12z"/>
+    <clipPath id="der"><path d="M494 492L1350 -364V1300H494z"/></clipPath>
+    <clipPath id="pinclip"><use href="#pin"/></clipPath>
+    <g id="arcosLado">
+      <path d="M246 302A324 324 0 0 0 216 657" stroke="#7FD3E3" stroke-width="50" fill="none" stroke-linecap="round"/>
+      <path d="M326 361A215 215 0 0 0 286 462" stroke="#7FD3E3" stroke-width="48" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="auto">
+      <path d="M282 548L338 437Q348 410 380 409H608Q640 410 650 437L706 548Z"/>
+      <path d="M284 538L234 604Q228 616 228 642V772Q228 796 252 796H304Q328 796 328 772V750H660V772Q660 796 684 796H736Q760 796 760 772V642Q760 616 754 604L704 538Z"/>
+      <path d="M290 514L274 503Q266 497 254 498L228 500Q216 501 216 513V519Q216 529 228 532L292 549Z"/>
+      <path d="M698 514L714 503Q722 497 734 498L760 500Q772 501 772 513V519Q772 529 760 532L696 549Z"/>
+    </g>
+  </defs>
+  <use href="#pin" fill="#121A2D"/>
+  <g clip-path="url(#pinclip)"><rect x="494" y="-400" width="900" height="2000" fill="#0AAFCE" clip-path="url(#der)"/></g>
+  <circle cx="494" cy="492" r="406" fill="#fff"/>
+  <path d="M325 214A324 324 0 0 1 663 214" stroke="#0AAFCE" stroke-width="50" fill="none" stroke-linecap="round"/>
+  <path d="M383 306A215 215 0 0 1 605 306" stroke="#0AAFCE" stroke-width="48" fill="none" stroke-linecap="round"/>
+  <use href="#arcosLado"/>
+  <use href="#arcosLado" transform="translate(988 0) scale(-1 1)"/>
+  <use href="#auto" fill="#fff" stroke="#fff" stroke-width="64" stroke-linejoin="round"/>
+  <use href="#auto" fill="#121A2D"/>
+  <path d="M378 436H610Q622 436 627 446L663 522Q666 530 657 530H331Q322 530 325 522L361 446Q366 436 378 436Z" fill="#fff"/>
+  <path d="M276 601c32 6 58 12 74 19 10 5 20 18 26 30 3 7-2 12-8 12l-78-7c-10-1-17-7-19-17-2-8-3-16-2-25 1-8 4-12 7-12z" fill="#fff"/>
+  <path d="M712 601c-32 6-58 12-74 19-10 5-20 18-26 30-3 7 2 12 8 12l78-7c10-1 17-7 19-17 2-8 3-16 2-25-1-8-4-12-7-12z" fill="#fff"/>
+</svg>

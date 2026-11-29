@@ -15,6 +15,10 @@ const Color kBrandSky = Color(0xFF38BDF8);
 /// desplegable del mapa.
 const Color kMenuBlue = Color(0xFF1E40AF);
 
+/// Aviso de señal del celular sobre el azul de los menús.
+const Color kSignalWeak = Color(0xFFFBBF24); // ámbar: señal débil
+const Color kSignalBad = Color(0xFFFCA5A5); // rojo claro: sin conexión
+
 /// Texto e íconos secundarios sobre fondo azul (barras superior e inferior).
 const Color kOnBlueMuted = Color(0xFFBFD0F7);
 
@@ -36,8 +40,8 @@ const double kRadiusSheet = 16;
 RoundedRectangleBorder roundedShape(double r) =>
     RoundedRectangleBorder(borderRadius: BorderRadius.circular(r));
 
-/// Logo de SIRV GPS (el mismo dibujo del ícono de la app: la S como camino
-/// con un escudo). Fuente en assets/fuente/icono.svg.
+/// Logo de SIRV GPS (el mismo dibujo del ícono de la app: pin con un auto y
+/// ondas de señal). Fuente en assets/fuente/icono_pin_auto.svg.
 class BrandLogo extends StatelessWidget {
   final double size;
   const BrandLogo({super.key, this.size = 72});
