@@ -14,6 +14,13 @@ y sube en cada compilación. Cada APK publicado se etiqueta como
 Cada versión necesita su sección `## X.Y.Z` en este archivo: sin ella la
 compilación falla. El texto de la sección aparece como "Novedades" en el release.
 
+## 0.14.1 – 2026-12-01
+
+- **Colores unificados**: botones, textos destacados, marcadores y demás
+  elementos azules usan el mismo azul oscuro de los menús (#1E3A8A), en vez
+  de un azul más brillante. El celeste de acento pasa a ser el del ícono
+  (#0AAFCE).
+
 ## 0.14.0 – 2026-11-29
 
 - **Ícono de la app con fondo transparente**: se ve solo el pin (con un borde
