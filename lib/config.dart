@@ -3,6 +3,9 @@ library;
 
 const String kAppName = 'RUTA GPS';
 
+/// Significado de RUTA (se muestra como bajada bajo el nombre).
+const String kAppMeaning = 'Rastreo, Ubicación y Telecontrol Automotriz';
+
 /// Versión de la app. En GitHub Actions se inyectan con --dart-define:
 /// APP_VERSION sale de pubspec.yaml y APP_BUILD es el número de compilación.
 const String kAppVersion =

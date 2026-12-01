@@ -21,7 +21,10 @@ compilación falla. El texto de la sección aparece como "Novedades" en el relea
   cuadro blanco. Algunos celulares igual le ponen su propio fondo.
 - **Pantalla de carga nueva**: el ícono grande (75 % del ancho) en gris plomo
   semitransparente sobre blanco, con el nombre debajo.
-- **Nuevo nombre: RUTA GPS** (antes SIRV GPS): bajo el ícono, inicio de
+- **Nuevo nombre: RUTA GPS** (Rastreo, Ubicación y Telecontrol Automotriz;
+  antes SIRV GPS). El significado aparece como bajada en la pantalla de
+  carga, el inicio de sesión y Perfil.
+- Nombre visible cambiado: bajo el ícono, inicio de
   sesión, Perfil, mensaje de soporte, pantalla de carga y releases. El
   paquete (`cl.gpsapp.gps_app`) no cambia: se actualiza encima sin
   desinstalar.

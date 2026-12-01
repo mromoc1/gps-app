@@ -162,6 +162,14 @@ class _LoadingView extends StatelessWidget {
                   letterSpacing: 1.2,
                 ),
           ),
+          const SizedBox(height: 4),
+          Text(
+            kAppMeaning,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: const Color(0xFFA9AEB6),
+                ),
+          ),
         ],
       ),
     );
