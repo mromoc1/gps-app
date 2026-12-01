@@ -14,6 +14,16 @@ y sube en cada compilación. Cada APK publicado se etiqueta como
 Cada versión necesita su sección `## X.Y.Z` en este archivo: sin ella la
 compilación falla. El texto de la sección aparece como "Novedades" en el release.
 
+## 0.15.0 – 2026-12-01
+
+- **Marcador del auto con el logo**: en el mapa, cada vehículo se ve como el
+  pin de RUTA GPS, anclado por la punta en su posición. Estados:
+  - En línea: logo a color.
+  - Motor encendido: punto verde arriba a la derecha.
+  - En movimiento: flechita azul abajo a la derecha que indica el rumbo.
+  - Desconectado: logo en gris.
+  - Comprometido: halo rojo y signo de exclamación.
+
 ## 0.14.1 – 2026-12-01
 
 - **Colores unificados**: botones, textos destacados, marcadores y demás

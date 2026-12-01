@@ -155,8 +155,8 @@ class _MapTabState extends State<MapTab> {
                 // Los comprometidos quedan encima de los demás.
                 zIndexInt: d.compromised ? 1 : 0,
                 rotation: MarkerIcons.rotation(api.positions[d.id]!),
-                anchor: const Offset(0.5, 0.5),
-                flat: true,
+                anchor: MarkerIcons.vehicleAnchor,
+                flat: false,
                 onTap: () => _showVehicle(d),
               ),
         };

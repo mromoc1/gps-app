@@ -1,7 +1,7 @@
 name: gps_app
 description: RUTA GPS - prototipo de app para clientes (conectada a Traccar).
 publish_to: 'none'
-version: 0.14.1+1
+version: 0.15.0+1
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -30,6 +30,7 @@ flutter:
   assets:
     - assets/logo.png
     - assets/carga.png
+    - assets/marcador.png
 
 flutter_launcher_icons:
   android: true
