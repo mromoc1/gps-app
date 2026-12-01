@@ -15,8 +15,8 @@ class MarkerIcons {
   static const double _logical = 40; // tamaño en pantalla (dp)
 
   // Marcador del vehículo: el pin del logo de RUTA GPS.
-  static const double _pinW = 40; // dp
-  static const double _pinH = 50; // dp
+  static const double _pinW = 50; // dp (con margen para halo y distintivos)
+  static const double _pinH = 52; // dp
   static ui.Image? _pin;
 
   /// Direcciones en que se dibuja la flecha de movimiento (cada 45°).
@@ -70,11 +70,11 @@ class MarkerIcons {
     final pin = _pin!;
     // El pin ocupa casi todo el alto; queda margen arriba a la derecha para
     // los distintivos.
-    final ph = h * 0.92, pw = ph * pin.width / pin.height;
+    final ph = h * 0.88, pw = ph * pin.width / pin.height;
     final dst = Rect.fromLTWH((w - pw) / 2, h - ph, pw, ph);
     final head = Offset(dst.center.dx, dst.top + pw * 0.5); // centro del círculo
     if (state == 'compromised') {
-      canvas.drawCircle(head, pw * 0.62,
+      canvas.drawCircle(head, pw * 0.6,
           Paint()..color = kCompromisedColor.withValues(alpha: 0.35));
     }
     final paint = Paint()..filterQuality = FilterQuality.high;
