@@ -133,7 +133,7 @@ class _StartScreenState extends State<StartScreen> {
   }
 }
 
-/// Pantalla de carga: el ícono de RUMBO GPS grande, en gris plomo, sobre
+/// Pantalla de carga: el ícono de RUTA GPS grande, en gris plomo, sobre
 /// blanco. Imagen en assets/carga.png (hecha desde assets/fuente/icono_pin_auto.svg).
 class _LoadingView extends StatelessWidget {
   const _LoadingView();

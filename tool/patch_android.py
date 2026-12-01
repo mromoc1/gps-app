@@ -23,7 +23,7 @@ if perm not in text:
 
 # Nombre visible en el celular. El paquete (cl.gpsapp.gps_app) no cambia:
 # cambiarlo obligaría a desinstalar y rompería Google Maps y Firebase.
-text = text.replace('android:label="gps_app"', 'android:label="RUMBO GPS"')
+text = text.replace('android:label="gps_app"', 'android:label="RUTA GPS"')
 
 maps_meta = (
     '<meta-data android:name="com.google.android.geo.API_KEY" '
