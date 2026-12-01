@@ -120,7 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: t.textTheme.headlineMedium
                           ?.copyWith(fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
-                  Text('Tu vehículo, siempre a la vista',
+                  Text(kAppMeaning,
                       textAlign: TextAlign.center,
                       style: t.textTheme.bodyMedium
                           ?.copyWith(color: t.colorScheme.onSurfaceVariant)),

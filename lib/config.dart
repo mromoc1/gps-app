@@ -1,12 +1,15 @@
 /// Configuración general de la app.
 library;
 
-const String kAppName = 'SIRV GPS';
+const String kAppName = 'RUTA GPS';
+
+/// Significado de RUTA (se muestra como bajada bajo el nombre).
+const String kAppMeaning = 'Rastreo, Ubicación y Telecontrol Automotriz';
 
 /// Versión de la app. En GitHub Actions se inyectan con --dart-define:
 /// APP_VERSION sale de pubspec.yaml y APP_BUILD es el número de compilación.
 const String kAppVersion =
-    String.fromEnvironment('APP_VERSION', defaultValue: '0.13.0');
+    String.fromEnvironment('APP_VERSION', defaultValue: '0.14.0');
 const String kAppBuild =
     String.fromEnvironment('APP_BUILD', defaultValue: 'local');
 const String kAppCommit = String.fromEnvironment('APP_COMMIT');

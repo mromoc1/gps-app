@@ -198,7 +198,8 @@ class ProfileTab extends StatelessWidget {
                 ListTile(
                   leading: const BrandLogo(size: 36),
                   title: const Text(kAppName),
-                  subtitle: Text(_versionText),
+                  subtitle: Text('$kAppMeaning\n$_versionText'),
+                  isThreeLine: true,
                 ),
                 if (kAppCommit.isNotEmpty || kAppBuildDate.isNotEmpty)
                   ListTile(

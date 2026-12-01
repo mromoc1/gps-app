@@ -14,6 +14,21 @@ y sube en cada compilación. Cada APK publicado se etiqueta como
 Cada versión necesita su sección `## X.Y.Z` en este archivo: sin ella la
 compilación falla. El texto de la sección aparece como "Novedades" en el release.
 
+## 0.14.0 – 2026-11-29
+
+- **Ícono de la app con fondo transparente**: se ve solo el pin (con un borde
+  blanco fino para que destaque sobre fondos de pantalla oscuros), sin el
+  cuadro blanco. Algunos celulares igual le ponen su propio fondo.
+- **Pantalla de carga nueva**: el ícono grande (75 % del ancho) en gris plomo
+  semitransparente sobre blanco, con el nombre debajo.
+- **Nuevo nombre: RUTA GPS** (Rastreo, Ubicación y Telecontrol Automotriz;
+  antes SIRV GPS). El significado aparece como bajada en la pantalla de
+  carga, el inicio de sesión y Perfil.
+- Nombre visible cambiado: bajo el ícono, inicio de
+  sesión, Perfil, mensaje de soporte, pantalla de carga y releases. El
+  paquete (`cl.gpsapp.gps_app`) no cambia: se actualiza encima sin
+  desinstalar.
+
 ## 0.13.0 – 2026-11-29
 
 - **Sin parpadeo de "desconectado"**: la red móvil corta la conexión del GPS
