@@ -33,7 +33,7 @@ class MarkerIcons {
   static final Map<String, Color> _vehicleColors = {
     'offline': Colors.grey.shade600,
     'ignition': Colors.green.shade600,
-    'online': kBrandBlue,
+    'online': kMenuBlue,
     'compromised': kCompromisedColor,
   };
 

@@ -8,7 +8,7 @@ const Color kBrandBlue = Color(0xFF1D4ED8);
 const Color kBrandDeep = Color(0xFF0B2A6F);
 
 /// Celeste de acento: detalles, zonas y punto del logo.
-const Color kBrandAccent = Color(0xFF0EA5E9);
+const Color kBrandAccent = Color(0xFF0AAFCE); // celeste del ícono
 const Color kBrandSky = Color(0xFF38BDF8);
 
 /// Azul más oscuro de los menús: barras superior e inferior y botón

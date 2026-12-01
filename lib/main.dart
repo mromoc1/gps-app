@@ -25,8 +25,9 @@ class GpsApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = ColorScheme.fromSeed(
-      seedColor: kBrandBlue,
-      primary: kBrandBlue,
+      // Un solo azul en toda la app: el de los menús.
+      seedColor: kMenuBlue,
+      primary: kMenuBlue,
       secondary: kBrandAccent,
       onSecondary: Colors.white,
     );
