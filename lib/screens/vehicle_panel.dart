@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../api.dart';
 import '../brand.dart';
+import '../config.dart';
 import '../models.dart';
 import '../util.dart';
 import '../widgets.dart';
@@ -47,6 +49,7 @@ class _VehiclePanelState extends State<VehiclePanel> {
   static const int _eventDays = 7;
   bool _sending = false;
   bool _marking = false;
+  bool _sharing = false;
   bool _showEvents = false;
   bool _eventsLoading = false;
   bool _eventsLoaded = false;
@@ -97,6 +100,69 @@ class _VehiclePanelState extends State<VehiclePanel> {
   void _openEvents() {
     setState(() => _showEvents = true);
     if (!_eventsLoaded && !_eventsLoading) _loadEvents();
+  }
+
+  /// Compartir la ubicación (por WhatsApp u otra app): un enlace para verlo
+  /// en vivo por un tiempo, o solo la ubicación actual en Google Maps.
+  Future<void> _share(Device d, Position? p) async {
+    final choice = await showModalBottomSheet<Duration?>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text('Compartir ubicación de ${d.name}',
+                  style: Theme.of(c).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+            ),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text('El enlace en vivo muestra solo este vehículo, sin poder cortar el '
+                  'motor, y deja de funcionar al terminar el plazo.'),
+            ),
+            for (final h in [1, 8, 24])
+              ListTile(
+                leading: const Icon(Icons.share_location, color: kMenuBlue),
+                title: Text('En vivo por $h ${h == 1 ? 'hora' : 'horas'}'),
+                onTap: () => Navigator.pop(c, Duration(hours: h)),
+              ),
+            ListTile(
+              enabled: p != null,
+              leading: const Icon(Icons.place_outlined),
+              title: const Text('Solo la ubicación actual'),
+              subtitle: const Text('Punto fijo en Google Maps'),
+              onTap: () => Navigator.pop(c, Duration.zero),
+            ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (choice == null || !mounted) return;
+    String text;
+    if (choice == Duration.zero) {
+      if (p == null) return;
+      final at = fmtDateTime(p.fixTime ?? DateTime.now());
+      text = 'Ubicación de ${d.name} ($at): '
+          'https://maps.google.com/?q=${p.latitude.toStringAsFixed(6)},${p.longitude.toStringAsFixed(6)}';
+    } else {
+      setState(() => _sharing = true);
+      try {
+        final link = await api.shareVehicleLink(d.id, choice);
+        text = 'Sigue en vivo la ubicación de ${d.name} con $kAppName '
+            '(válido hasta ${fmtDateTime(link.until)}): ${link.url}';
+      } on ApiException catch (e) {
+        if (mounted) showMessage(context, e.message);
+        return;
+      } finally {
+        if (mounted) setState(() => _sharing = false);
+      }
+    }
+    if (!mounted) return;
+    await SharePlus.instance.share(ShareParams(text: text, subject: 'Ubicación de ${d.name}'));
   }
 
   /// Marca el vehículo como comprometido o, si ya lo está, como recuperado.
@@ -257,6 +323,19 @@ class _VehiclePanelState extends State<VehiclePanel> {
                     ),
                   ),
                   const SizedBox(width: 8),
+                  IconButton.outlined(
+                    tooltip: 'Compartir ubicación',
+                    style: IconButton.styleFrom(
+                      foregroundColor: kMenuBlue,
+                      side: BorderSide(color: kMenuBlue.withValues(alpha: 0.5)),
+                    ),
+                    icon: _sharing
+                        ? const SizedBox(
+                            width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.5))
+                        : const Icon(Icons.share_location),
+                    onPressed: _sharing ? null : () => _share(d, p),
+                  ),
+                  const SizedBox(width: 6),
                   _CompromisedButton(
                     compromised: d.compromised,
                     busy: _marking,

@@ -244,11 +244,16 @@ class TraccarApi extends ChangeNotifier {
 
   /// POST/PUT/DELETE con JSON y reintento de sesión.
   Future<http.Response> _send(String method, String path,
-      {Object? body, Map<String, String>? query}) async {
+      {Object? body, Map<String, String>? query, Map<String, String>? form}) async {
     Future<http.Response> go() async {
       final req = http.Request(method, _uri(path, query));
-      req.headers.addAll({..._headers, 'Content-Type': 'application/json'});
-      if (body != null) req.body = jsonEncode(body);
+      if (form != null) {
+        req.headers.addAll(_headers);
+        req.bodyFields = form; // application/x-www-form-urlencoded
+      } else {
+        req.headers.addAll({..._headers, 'Content-Type': 'application/json'});
+        if (body != null) req.body = jsonEncode(body);
+      }
       return http.Response.fromStream(await _http.send(req));
     }
 
@@ -330,6 +335,22 @@ class TraccarApi extends ChangeNotifier {
       });
 
   Future<void> deleteNotification(int id) => _send('DELETE', '/api/notifications/$id');
+
+  /// Crea un enlace para ver un vehículo en vivo sin cuenta, válido por
+  /// [validFor]. Traccar crea un usuario temporal de solo lectura (sin
+  /// comandos ni informes) que vence solo. El enlace abre la web de Traccar.
+  Future<({String url, DateTime until})> shareVehicleLink(int deviceId, Duration validFor) async {
+    final until = DateTime.now().add(validFor);
+    final r = await _send('POST', '/api/share/device', form: {
+      'deviceId': '$deviceId',
+      'expiration': until.toUtc().toIso8601String(),
+    });
+    final token = utf8.decode(r.bodyBytes).trim();
+    if (token.isEmpty || token.contains(' ')) {
+      throw ApiException('No se pudo crear el enlace para compartir.');
+    }
+    return (url: '$kServerUrl/?token=${Uri.encodeQueryComponent(token)}', until: until);
+  }
 
   Future<void> sendTestNotification() => _send('POST', '/api/notifications/test/firebase');
 
