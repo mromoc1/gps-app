@@ -14,6 +14,17 @@ y sube en cada compilación. Cada APK publicado se etiqueta como
 Cada versión necesita su sección `## X.Y.Z` en este archivo: sin ella la
 compilación falla. El texto de la sección aparece como "Novedades" en el release.
 
+## 0.16.0 – 2026-12-02
+
+- **Compartir ubicación** (WhatsApp u otra app): botón en el panel del
+  vehículo, junto al de alerta. Opciones:
+  - Enlace en vivo por 1, 8 o 24 horas: Traccar crea un acceso temporal de
+    solo lectura que muestra solo ese vehículo, sin comandos ni informes, y
+    vence solo (`POST /api/share/device`).
+  - Solo la ubicación actual: enlace de Google Maps al punto.
+- Las notificaciones push llegan en español (atributo `language = es` del
+  servidor de Traccar, cambiado el 2-dic-2026).
+
 ## 0.15.0 – 2026-12-01
 
 - **Botón para volver al vehículo**: botón azul sobre el botón desplegable que
