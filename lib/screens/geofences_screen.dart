@@ -276,8 +276,8 @@ class _GeofenceEditorScreenState extends State<GeofenceEditorScreen> {
           position: p.latLng,
           icon: MarkerIcons.vehicle(p, api.devices[p.deviceId]?.online ?? false,
               compromised: api.devices[p.deviceId]?.compromised ?? false),
-          anchor: const Offset(0.5, 0.5),
-          flat: true,
+          anchor: MarkerIcons.vehicleAnchor,
+          flat: false,
         ),
     };
 
