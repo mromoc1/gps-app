@@ -16,6 +16,10 @@ compilación falla. El texto de la sección aparece como "Novedades" en el relea
 
 ## 0.15.0 – 2026-12-01
 
+- **Botón para volver al vehículo**: botón azul sobre el botón desplegable que
+  centra el mapa en el último vehículo abierto (o en el único, si hay uno
+  solo; si hay varios y no se abrió ninguno, muestra todos).
+
 - **Marcador del auto con el logo**: en el mapa, cada vehículo se ve como el
   pin de RUTA GPS, anclado por la punta en su posición. Estados:
   - En línea: logo a color.

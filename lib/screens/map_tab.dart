@@ -36,6 +36,7 @@ class _MapTabState extends State<MapTab> {
   List<Geofence> _zones = [];
   bool _menuOpen = false;
   int? _focused; // vehículo con su panel abierto: el mapa lo sigue
+  int? _lastVehicle; // último vehículo abierto: al que vuelve el botón de centrar
 
   @override
   void initState() {
@@ -90,6 +91,7 @@ class _MapTabState extends State<MapTab> {
   Future<void> _showVehicle(Device d) async {
     setState(() {
       _focused = d.id;
+      _lastVehicle = d.id;
       _menuOpen = false;
     });
     final panel = showVehiclePanel(context, d.id);
@@ -103,6 +105,26 @@ class _MapTabState extends State<MapTab> {
     }
     await panel;
     if (mounted) setState(() => _focused = null);
+  }
+
+  /// Botón de centrar: vuelve al último vehículo abierto; si no se ha abierto
+  /// ninguno, al único vehículo, o muestra todos si hay varios.
+  Future<void> _centerOnVehicle() async {
+    setState(() => _menuOpen = false);
+    final withPos = api.positions.keys.where(api.devices.containsKey).toList();
+    final id = (_lastVehicle != null && api.positions.containsKey(_lastVehicle))
+        ? _lastVehicle
+        : (withPos.length == 1 ? withPos.first : null);
+    final p = id == null ? null : api.positions[id];
+    if (p == null) {
+      if (withPos.isEmpty) {
+        showMessage(context, 'Todavía no hay una ubicación del vehículo.');
+        return;
+      }
+      await _centerAll(force: true);
+      return;
+    }
+    await _map?.animateCamera(CameraUpdate.newLatLngZoom(p.latLng, 16));
   }
 
   /// Abre WhatsApp con un mensaje ya escrito para soporte. El número está
@@ -200,6 +222,17 @@ class _MapTabState extends State<MapTab> {
                 child: _TopPill(vehicles: list.length),
               ),
             ),
+            // Botón para volver al vehículo, sobre el botón desplegable.
+            if (!_menuOpen)
+              Positioned(
+                right: 12,
+                bottom: bottom + 4 + 52 + 12,
+                child: _MapButton(
+                  icon: Icons.my_location,
+                  tooltip: 'Centrar en el vehículo',
+                  onTap: _centerOnVehicle,
+                ),
+              ),
             // Botón desplegable abajo a la derecha, sobre la barra de menú.
             Positioned(
               right: 12,
@@ -434,4 +467,31 @@ class _MapMenu extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Botón redondeado azul del mapa (mismo estilo que el botón desplegable).
+class _MapButton extends StatelessWidget {
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+  const _MapButton({required this.icon, required this.tooltip, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+        message: tooltip,
+        child: Material(
+          color: kMenuBlue,
+          elevation: 4,
+          borderRadius: BorderRadius.circular(kRadiusCard),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(kRadiusCard),
+            onTap: onTap,
+            child: SizedBox(
+              width: 52,
+              height: 52,
+              child: Icon(icon, color: Colors.white),
+            ),
+          ),
+        ),
+      );
 }
